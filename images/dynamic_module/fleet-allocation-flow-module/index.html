@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Fleet Allocation Flow static interactive module for commercial vehicle product planning portfolios." />
+  <title>Fleet Allocation Flow｜車隊配置流</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page-shell">
+    <!--
+      QA notes for static deployment
+      390px: stacked controls and visual, no horizontal overflow.
+      768px: balanced tablet layout, readable SVG labels and tooltips.
+      1440px: executive dashboard spacing and full left-to-right flow.
+      No backend, no database, no API key, no Node dependency.
+    -->
+    <section
+      id="fleet-allocation-flow"
+      class="faf-module"
+      data-module-id="fleet-allocation-flow"
+      aria-labelledby="faf-title"
+    >
+      <div class="faf-hero">
+        <div class="faf-copy">
+          <p class="faf-eyebrow" data-i18n="eyebrow">Commercial Vehicle Product Planning Lab</p>
+          <h1 id="faf-title" data-i18n="title">Fleet Allocation Flow｜車隊配置流</h1>
+          <p class="faf-lede" data-i18n="lede">
+            將顧客需求、路線型態、停駛敏感度與能源轉型條件，轉換為車隊組合、備援比例與人工覆核訊號。
+          </p>
+          <p class="faf-purpose" data-i18n="purpose">
+            This module supports TCO reasoning, fleet planning, evidence governance, and energy-transition discussion through illustrative planning signals. All values are scenario indicators, not verified market data.
+          </p>
+        </div>
+
+        <div class="faf-toolbar" aria-label="Language and motion controls">
+          <div class="faf-lang" role="group" aria-label="Language">
+            <button type="button" class="faf-chip is-active" data-lang="zh" aria-pressed="true">中文</button>
+            <button type="button" class="faf-chip" data-lang="en" aria-pressed="false">EN</button>
+            <button type="button" class="faf-chip" data-lang="ja" aria-pressed="false">日本語</button>
+          </div>
+          <button type="button" class="faf-motion" id="faf-motion-toggle" aria-pressed="false" data-i18n="motionPause">
+            Pause motion
+          </button>
+        </div>
+      </div>
+
+      <div class="faf-grid">
+        <aside class="faf-panel faf-controls" aria-label="Fleet allocation controls">
+          <div class="faf-panel-head">
+            <span class="faf-panel-kicker" data-i18n="controlKicker">Input controls</span>
+            <h2 data-i18n="controlTitle">Scenario assumptions</h2>
+          </div>
+
+          <fieldset class="faf-scenarios">
+            <legend data-i18n="scenarioLegend">Scenario cards</legend>
+            <div class="faf-card-grid">
+              <button type="button" class="faf-scenario is-active" data-scenario="urban" aria-pressed="true">
+                <span data-i18n="scenarioUrbanTitle">Urban Delivery</span>
+                <small data-i18n="scenarioUrbanMeta">市區配送</small>
+              </button>
+              <button type="button" class="faf-scenario" data-scenario="airport" aria-pressed="false">
+                <span data-i18n="scenarioAirportTitle">Airport Shuttle</span>
+                <small data-i18n="scenarioAirportMeta">機場接駁</small>
+              </button>
+              <button type="button" class="faf-scenario" data-scenario="accessible" aria-pressed="false">
+                <span data-i18n="scenarioAccessibleTitle">Accessible Mobility</span>
+                <small data-i18n="scenarioAccessibleMeta">福祉接送</small>
+              </button>
+              <button type="button" class="faf-scenario" data-scenario="regional" aria-pressed="false">
+                <span data-i18n="scenarioRegionalTitle">Regional Logistics</span>
+                <small data-i18n="scenarioRegionalMeta">區域物流</small>
+              </button>
+            </div>
+          </fieldset>
+
+          <div class="faf-slider-group">
+            <label for="faf-demand">
+              <span data-i18n="demandLabel">Demand Volume</span>
+              <output id="faf-demand-output">Medium</output>
+            </label>
+            <input id="faf-demand" type="range" min="0" max="2" step="1" value="1" aria-describedby="faf-demand-hint" />
+            <p id="faf-demand-hint" class="faf-hint" data-i18n="demandHint">Low, medium, or high demand intensity.</p>
+          </div>
+
+          <div class="faf-slider-group">
+            <label for="faf-route">
+              <span data-i18n="routeLabel">Route Complexity</span>
+              <output id="faf-route-output">Mixed</output>
+            </label>
+            <input id="faf-route" type="range" min="0" max="2" step="1" value="1" aria-describedby="faf-route-hint" />
+            <p id="faf-route-hint" class="faf-hint" data-i18n="routeHint">Simple, mixed, or complex route profile.</p>
+          </div>
+
+          <div class="faf-slider-group">
+            <label for="faf-downtime">
+              <span data-i18n="downtimeLabel">Downtime Sensitivity</span>
+              <output id="faf-downtime-output">Medium</output>
+            </label>
+            <input id="faf-downtime" type="range" min="0" max="2" step="1" value="1" aria-describedby="faf-downtime-hint" />
+            <p id="faf-downtime-hint" class="faf-hint" data-i18n="downtimeHint">Operational tolerance for service disruption.</p>
+          </div>
+
+          <div class="faf-slider-group">
+            <label for="faf-current-backup">
+              <span data-i18n="currentBackupLabel">Current Backup Ratio</span>
+              <output id="faf-current-backup-output">14%</output>
+            </label>
+            <input id="faf-current-backup" type="range" min="4" max="26" step="1" value="14" aria-describedby="faf-current-backup-hint" />
+            <p id="faf-current-backup-hint" class="faf-hint" data-i18n="currentBackupHint">Used to compare current reserve capacity with recommended planning signals.</p>
+          </div>
+
+          <fieldset class="faf-energy">
+            <legend data-i18n="energyLegend">Energy Transition</legend>
+            <div class="faf-energy-row" role="group" aria-label="Energy transition mode">
+              <button type="button" class="faf-energy-btn" data-energy="diesel" aria-pressed="false">Diesel Priority</button>
+              <button type="button" class="faf-energy-btn is-active" data-energy="balanced" aria-pressed="true">Balanced</button>
+              <button type="button" class="faf-energy-btn" data-energy="bev" aria-pressed="false">BEV Ready</button>
+              <button type="button" class="faf-energy-btn" data-energy="hybrid" aria-pressed="false">Hybrid First</button>
+              <button type="button" class="faf-energy-btn" data-energy="fcev" aria-pressed="false">FCEV Pilot</button>
+            </div>
+          </fieldset>
+        </aside>
+
+        <section class="faf-stage-wrap" aria-label="Fleet allocation visualisation">
+          <div class="faf-stage-topline">
+            <div>
+              <span class="faf-panel-kicker" data-i18n="visualKicker">Animated planning flow</span>
+              <h2 data-i18n="visualTitle">Demand to fleet mix and backup ratio</h2>
+            </div>
+            <div class="faf-status-pill" id="faf-status-pill">穩定 Stable</div>
+          </div>
+
+          <div class="faf-stage" id="faf-stage">
+            <svg
+              class="faf-svg"
+              id="faf-svg"
+              viewBox="0 0 1120 680"
+              role="img"
+              aria-labelledby="faf-svg-title faf-svg-desc"
+            >
+              <title id="faf-svg-title">Fleet Allocation Flow 車隊配置流</title>
+              <desc id="faf-svg-desc">Bilingual SVG showing customer demand flowing into route profile, vehicle role matching, fleet mix, and backup ratio.</desc>
+
+              <defs>
+                <linearGradient id="faf-panel-grad" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#fffaf0" />
+                  <stop offset="100%" stop-color="#f2f7ef" />
+                </linearGradient>
+                <linearGradient id="faf-flow-grad" x1="0" x2="1">
+                  <stop offset="0%" stop-color="#d89a3d" />
+                  <stop offset="50%" stop-color="#6f9d82" />
+                  <stop offset="100%" stop-color="#4d7f9f" />
+                </linearGradient>
+                <filter id="faf-soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#4d3d2d" flood-opacity="0.13" />
+                </filter>
+                <marker id="faf-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#79926f" />
+                </marker>
+              </defs>
+
+              <rect x="18" y="18" width="1084" height="644" rx="32" fill="url(#faf-panel-grad)" />
+              <path class="faf-gridline" d="M60 164 H1060 M60 332 H1060 M60 500 H1060" />
+
+              <g class="faf-node" tabindex="0" data-node="demand" data-tooltip="需求增加時，備援比例同步提高｜Backup ratio rises as demand volatility increases">
+                <rect x="56" y="72" width="190" height="190" rx="24" />
+                <text class="faf-node-title" x="86" y="112">顧客需求</text>
+                <text class="faf-node-sub" x="86" y="136">Customer Demand</text>
+                <text class="faf-metric" x="86" y="176" id="faf-demand-metric">每日趟次 Daily Trips</text>
+                <text class="faf-metric" x="86" y="206" id="faf-peak-metric">尖峰需求 Peak Demand</text>
+                <text class="faf-metric" x="86" y="236" id="faf-load-metric">載重 Load</text>
+              </g>
+
+              <g class="faf-node" tabindex="0" data-node="route" data-tooltip="路線複雜度會影響車型與能源配置｜Route complexity shapes vehicle and energy fit">
+                <rect x="294" y="72" width="190" height="190" rx="24" />
+                <text class="faf-node-title" x="324" y="112">路線型態</text>
+                <text class="faf-node-sub" x="324" y="136">Route Profile</text>
+                <text class="faf-metric" x="324" y="176" id="faf-route-metric">混合任務 Mixed Duty</text>
+                <text class="faf-metric" x="324" y="206">任務穩定度 Stability</text>
+                <text class="faf-metric" x="324" y="236">補給條件 Refuel/Charge</text>
+              </g>
+
+              <g class="faf-node" tabindex="0" data-node="role" data-tooltip="車輛角色匹配連結任務、容量與服務可用率｜Role matching links mission, capacity, and uptime">
+                <rect x="532" y="72" width="190" height="190" rx="24" />
+                <text class="faf-node-title" x="562" y="112">車輛角色</text>
+                <text class="faf-node-sub" x="562" y="136">Vehicle Role</text>
+                <g id="faf-vehicle-icon" transform="translate(560 166)">
+                  <rect x="0" y="22" width="94" height="38" rx="8" class="faf-vehicle-body" />
+                  <rect x="14" y="8" width="48" height="24" rx="6" class="faf-vehicle-cabin" />
+                  <circle cx="22" cy="64" r="9" class="faf-wheel" />
+                  <circle cx="78" cy="64" r="9" class="faf-wheel" />
+                </g>
+                <text class="faf-metric" x="562" y="244" id="faf-role-metric">廂型車 Van</text>
+              </g>
+
+              <g class="faf-node" tabindex="0" data-node="mix" data-tooltip="車隊組合會依任務場景重新分配｜Fleet mix rebalances by operating scenario">
+                <rect x="770" y="72" width="270" height="262" rx="24" />
+                <text class="faf-node-title" x="800" y="112">車隊組合</text>
+                <text class="faf-node-sub" x="800" y="136">Fleet Mix</text>
+                <g class="faf-bars" id="faf-bars" transform="translate(800 164)">
+                  <text class="faf-bar-label" x="0" y="12">廂型車 Van</text>
+                  <rect class="faf-bar-track" x="0" y="20" width="190" height="12" rx="6" />
+                  <rect class="faf-bar-fill" id="faf-bar-van" x="0" y="20" width="94" height="12" rx="6" />
+
+                  <text class="faf-bar-label" x="0" y="58">卡車 Truck</text>
+                  <rect class="faf-bar-track" x="0" y="66" width="190" height="12" rx="6" />
+                  <rect class="faf-bar-fill" id="faf-bar-truck" x="0" y="66" width="60" height="12" rx="6" />
+
+                  <text class="faf-bar-label" x="0" y="104">巴士 Bus</text>
+                  <rect class="faf-bar-track" x="0" y="112" width="190" height="12" rx="6" />
+                  <rect class="faf-bar-fill" id="faf-bar-bus" x="0" y="112" width="40" height="12" rx="6" />
+
+                  <text class="faf-bar-label" x="0" y="150">福祉車 Accessible</text>
+                  <rect class="faf-bar-track" x="0" y="158" width="190" height="12" rx="6" />
+                  <rect class="faf-bar-fill" id="faf-bar-accessible" x="0" y="158" width="28" height="12" rx="6" />
+                </g>
+              </g>
+
+              <g class="faf-node" tabindex="0" data-node="backup" data-tooltip="備援比例用於保護服務連續性與停駛風險｜Backup ratio protects continuity and downtime risk">
+                <rect x="770" y="372" width="270" height="214" rx="24" />
+                <text class="faf-node-title" x="800" y="412">備援比例</text>
+                <text class="faf-node-sub" x="800" y="436">Backup Ratio</text>
+                <g transform="translate(858 490)">
+                  <circle class="faf-gauge-track" cx="0" cy="0" r="58" />
+                  <circle class="faf-gauge-value" id="faf-gauge-value" cx="0" cy="0" r="58" pathLength="100" />
+                  <text class="faf-gauge-number" id="faf-gauge-number" x="0" y="8" text-anchor="middle">18%</text>
+                </g>
+                <text class="faf-metric" x="940" y="486" id="faf-risk-metric">風險等級 Risk</text>
+                <text class="faf-metric" x="940" y="516" id="faf-continuity-metric">服務連續性 Service</text>
+                <text class="faf-metric" x="940" y="546" id="faf-review-metric">人工覆核 Review</text>
+              </g>
+
+              <g class="faf-recommendation" id="faf-recommendation" tabindex="0" data-tooltip="建議方案整合車隊組合、能源與治理檢查點｜Recommended plan integrates mix, energy, and governance checkpoints">
+                <rect x="56" y="394" width="666" height="192" rx="26" />
+                <text class="faf-node-title" x="92" y="438">建議方案</text>
+                <text class="faf-node-sub" x="92" y="462">Recommended Plan</text>
+                <text class="faf-rec-line" x="92" y="504" id="faf-rec-main">主力車 Main Fleet: Van + BEV ready</text>
+                <text class="faf-rec-line" x="92" y="536" id="faf-rec-energy">能源組合 Energy Mix: Balanced transition</text>
+                <text class="faf-rec-line" x="92" y="568" id="faf-rec-backup">備援車 Backup Units: Moderate</text>
+              </g>
+
+              <path class="faf-flow faf-flow-main" id="faf-flow-1" d="M246 167 C270 167 270 167 294 167" marker-end="url(#faf-arrow)" />
+              <path class="faf-flow faf-flow-main" id="faf-flow-2" d="M484 167 C508 167 508 167 532 167" marker-end="url(#faf-arrow)" />
+              <path class="faf-flow faf-flow-main" id="faf-flow-3" d="M722 167 C744 167 748 167 770 167" marker-end="url(#faf-arrow)" />
+              <path class="faf-flow faf-flow-secondary" id="faf-flow-4" d="M627 262 C642 330 696 376 770 458" marker-end="url(#faf-arrow)" />
+              <path class="faf-flow faf-flow-secondary" id="faf-flow-5" d="M389 262 C400 328 488 368 604 394" marker-end="url(#faf-arrow)" />
+
+              <circle class="faf-flow-dot" r="6">
+                <animateMotion dur="4.5s" repeatCount="indefinite" path="M246 167 C270 167 270 167 294 167 M484 167 C508 167 508 167 532 167 M722 167 C744 167 748 167 770 167" />
+              </circle>
+              <circle class="faf-flow-dot faf-flow-dot-late" r="5">
+                <animateMotion dur="5.8s" repeatCount="indefinite" path="M627 262 C642 330 696 376 770 458" />
+              </circle>
+
+              <g class="faf-tooltip" id="faf-tooltip" aria-hidden="true">
+                <rect x="0" y="0" width="340" height="58" rx="14" />
+                <text x="18" y="24" id="faf-tooltip-cn">需求增加時，備援比例同步提高</text>
+                <text x="18" y="44" id="faf-tooltip-en">Backup ratio rises as demand volatility increases</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="faf-summary-card" aria-live="polite">
+            <strong data-i18n="summaryTitle">Accessible summary</strong>
+            <p id="faf-summary">
+              Current scenario: Urban Delivery. Demand volume is medium. Route complexity is mixed. Recommended fleet mix emphasizes vans and BEV ready vehicles. Backup ratio is moderate. Human review is not required.
+            </p>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

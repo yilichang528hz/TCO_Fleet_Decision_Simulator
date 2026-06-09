@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Energy Crossover Curve | Commercial Vehicle TCO Module</title>
+  <style>
+    :root {
+      --bg: #fffaf0;
+      --bg-2: #f7efe2;
+      --panel: rgba(255, 255, 255, 0.82);
+      --panel-strong: rgba(255, 255, 255, 0.96);
+      --ink: #22303a;
+      --muted: #66727d;
+      --line: rgba(65, 74, 84, 0.16);
+      --accent: #b8792d;
+      --accent-2: #6f8f73;
+      --warning: #c98020;
+      --review: #a34b35;
+      --diesel: #4c5561;
+      --bev: #2f7d74;
+      --hybrid: #8a7032;
+      --fcev: #4f6f9c;
+      --shadow: 0 26px 80px rgba(57, 48, 34, 0.16);
+      --radius: 24px;
+      --focus: 0 0 0 4px rgba(184, 121, 45, 0.25);
+      color-scheme: light;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Noto Sans JP", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 14% 6%, rgba(246, 205, 138, 0.34), transparent 30%),
+        radial-gradient(circle at 86% 8%, rgba(126, 157, 140, 0.2), transparent 28%),
+        linear-gradient(135deg, var(--bg), #fdfdf9 44%, var(--bg-2));
+      padding: 28px;
+    }
+
+    .module-shell {
+      width: min(1440px, 100%);
+      margin: 0 auto;
+    }
+
+    .portfolio-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 13px;
+      border: 1px solid rgba(184, 121, 45, 0.26);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.68);
+      color: #6c5637;
+      font-size: 0.88rem;
+      letter-spacing: 0.02em;
+      box-shadow: 0 12px 32px rgba(65, 52, 30, 0.08);
+    }
+
+    .portfolio-eyebrow::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      box-shadow: 0 0 0 5px rgba(111, 143, 115, 0.13);
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 18px;
+    }
+
+    .language-switcher {
+      display: inline-flex;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(64, 76, 80, 0.12);
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: 0 12px 36px rgba(60, 49, 34, 0.08);
+    }
+
+    .language-switcher button,
+    .pill-button,
+    .scenario-card,
+    .timeline button,
+    .segmented button {
+      appearance: none;
+      border: 0;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .language-switcher button {
+      padding: 9px 12px;
+      border-radius: 999px;
+      color: var(--muted);
+      background: transparent;
+      font-weight: 650;
+      font-size: 0.88rem;
+    }
+
+    .language-switcher button[aria-pressed="true"] {
+      background: #fff;
+      color: var(--ink);
+      box-shadow: 0 8px 20px rgba(52, 44, 30, 0.12);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(290px, 0.48fr);
+      gap: 20px;
+      align-items: end;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      margin: 18px 0 12px;
+      max-width: 980px;
+      font-size: clamp(2rem, 4.4vw, 4.9rem);
+      line-height: 0.96;
+      letter-spacing: -0.062em;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 850px;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.5vw, 1.18rem);
+      line-height: 1.74;
+    }
+
+    .purpose-panel {
+      background: rgba(255,255,255,0.7);
+      border: 1px solid rgba(74, 68, 54, 0.1);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 18px 50px rgba(59, 49, 34, 0.1);
+    }
+
+    .purpose-panel h2 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+    }
+
+    .purpose-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .purpose-list li {
+      display: flex;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+
+    .purpose-list li::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      margin-top: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex: 0 0 auto;
+    }
+
+    .module-card {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.9), rgba(255, 250, 240, 0.76));
+      border: 1px solid rgba(69, 66, 58, 0.14);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .module-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,0.6), transparent 28%, rgba(255,255,255,0.28)),
+        radial-gradient(circle at 70% 10%, rgba(184, 121, 45, 0.12), transparent 32%);
+      mix-blend-mode: normal;
+    }
+
+    .module-header {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 22px 24px 0;
+    }
+
+    .module-title-block h2 {
+      margin: 0;
+      font-size: clamp(1.3rem, 2.4vw, 2.1rem);
+      letter-spacing: -0.035em;
+    }
+
+    .module-title-block p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 780px;
+    }
+
+    .status-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      min-width: 220px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 999px;
+      font-weight: 750;
+      font-size: 0.84rem;
+      border: 1px solid rgba(73, 70, 60, 0.12);
+      background: rgba(255,255,255,0.8);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .badge::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-2);
+    }
+
+    .badge.warning::before {
+      background: var(--warning);
+    }
+
+    .badge.review::before {
+      background: var(--review);
+    }
+
+    .badge.warning {
+      border-color: rgba(201, 128, 32, 0.28);
+      color: #74460c;
+      background: rgba(255, 247, 232, 0.92);
+    }
+
+    .badge.review {
+      border-color: rgba(163, 75, 53, 0.28);
+      color: #74321f;
+      background: rgba(255, 242, 237, 0.92);
+    }
+
+    .module-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(310px, 390px);
+      gap: 18px;
+      padding: 20px 24px 24px;
+    }
+
+    .chart-panel,
+    .control-panel,
+    .summary-card,
+    .method-card {
+      border: 1px solid rgba(67, 71, 65, 0.12);
+      border-radius: 20px;
+      background: var(--panel);
+      backdrop-filter: blur(16px);
+    }
+
+    .chart-panel {
+      position: relative;
+      padding: 14px;
+      min-height: 560px;
+      display: grid;
+      grid-template-rows: auto minmax(330px, 1fr) auto;
+      overflow: hidden;
+    }
+
+    .chart-toolbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chart-toolbar strong {
+      font-size: 0.96rem;
+    }
+
+    .model-note {
+      color: #7b633f;
+      background: rgba(252, 242, 222, 0.88);
+      border: 1px solid rgba(184, 121, 45, 0.22);
+      border-radius: 999px;
+      padding: 8px 11px;
+      font-weight: 650;
+      font-size: 0.82rem;
+    }
+
+    .chart-wrap {
+      position: relative;
+      min-height: 410px;
+      border-radius: 18px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.82), rgba(255,255,255,0.42)),
+        repeating-linear-gradient(0deg, transparent, transparent 55px, rgba(51, 61, 64, 0.045) 56px),
+        repeating-linear-gradient(90deg, transparent, transparent 70px, rgba(51, 61, 64, 0.04) 71px);
+      overflow: hidden;
+      border: 1px solid rgba(73, 78, 72, 0.08);
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      min-height: 410px;
+      display: block;
+    }
+
+    .axis-line {
+      stroke: rgba(50, 59, 63, 0.28);
+      stroke-width: 1.2;
+    }
+
+    .grid-line {
+      stroke: rgba(50, 59, 63, 0.12);
+      stroke-width: 1;
+    }
+
+    .axis-label,
+    .tick-label,
+    .legend text,
+    .marker-label,
+    .chart-note,
+    .vehicle-label {
+      fill: var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+    }
+
+    .axis-label {
+      font-size: 15px;
+      font-weight: 760;
+    }
+
+    .tick-label {
+      font-size: 11px;
+      fill: rgba(34, 48, 58, 0.72);
+    }
+
+    .energy-line {
+      fill: none;
+      stroke-width: 4.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 8px 10px rgba(36, 45, 48, 0.12));
+      transition: stroke-width 240ms ease, opacity 240ms ease, filter 240ms ease;
+      outline: none;
+    }
+
+    .energy-line:focus {
+      stroke-width: 6.2;
+      filter: drop-shadow(0 10px 16px rgba(36, 45, 48, 0.22));
+    }
+
+    .energy-line.dimmed {
+      opacity: 0.28;
+    }
+
+    .energy-line.highlighted {
+      stroke-width: 6.2;
+      opacity: 1;
+    }
+
+    .energy-line.diesel { stroke: var(--diesel); }
+    .energy-line.bev { stroke: var(--bev); }
+    .energy-line.hybrid { stroke: var(--hybrid); }
+    .energy-line.fcev { stroke: var(--fcev); }
+
+    .line-glow {
+      fill: none;
+      stroke-width: 10;
+      opacity: 0.08;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      pointer-events: none;
+    }
+
+    .line-glow.diesel { stroke: var(--diesel); }
+    .line-glow.bev { stroke: var(--bev); }
+    .line-glow.hybrid { stroke: var(--hybrid); }
+    .line-glow.fcev { stroke: var(--fcev); }
+
+    .vehicle-icon {
+      opacity: 0.8;
+    }
+
+    .vehicle-icon rect,
+    .vehicle-icon path {
+      fill: rgba(54, 64, 68, 0.08);
+      stroke: rgba(54, 64, 68, 0.32);
+      stroke-width: 1.2;
+    }
+
+    .legend-pill {
+      fill: rgba(255,255,255,0.78);
+      stroke: rgba(49, 57, 60, 0.12);
+      stroke-width: 1;
+    }
+
+    .legend-dot.diesel { fill: var(--diesel); }
+    .legend-dot.bev { fill: var(--bev); }
+    .legend-dot.hybrid { fill: var(--hybrid); }
+    .legend-dot.fcev { fill: var(--fcev); }
+
+    .marker-dot {
+      stroke: #fff;
+      stroke-width: 3;
+      transition: transform 220ms ease, opacity 220ms ease;
+    }
+
+    .marker-ring {
+      fill: none;
+      stroke-width: 2;
+      opacity: 0.38;
+      transform-origin: center;
+      animation: pulseMarker 2.4s ease-in-out infinite;
+    }
+
+    .marker-group.review .marker-dot {
+      fill: var(--review);
+    }
+
+    .marker-group.warning .marker-dot {
+      fill: var(--warning);
+    }
+
+    .marker-group.normal .marker-dot {
+      fill: var(--accent-2);
+    }
+
+    .marker-group.review .marker-ring { stroke: var(--review); }
+    .marker-group.warning .marker-ring { stroke: var(--warning); }
+    .marker-group.normal .marker-ring { stroke: var(--accent-2); }
+
+    .marker-label {
+      font-size: 11px;
+      font-weight: 720;
+      fill: rgba(34, 48, 58, 0.78);
+    }
+
+    @keyframes pulseMarker {
+      0%, 100% { r: 7; opacity: 0.36; }
+      50% { r: 13; opacity: 0.12; }
+    }
+
+    .tooltip {
+      position: absolute;
+      z-index: 10;
+      max-width: min(320px, calc(100% - 24px));
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(56, 60, 57, 0.16);
+      border-radius: 14px;
+      box-shadow: 0 16px 40px rgba(43, 36, 24, 0.16);
+      color: var(--ink);
+      font-size: 0.84rem;
+      line-height: 1.45;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+
+    .tooltip.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .control-panel {
+      padding: 16px;
+      display: grid;
+      gap: 16px;
+      align-content: start;
+    }
+
+    .control-group {
+      display: grid;
+      gap: 9px;
+    }
+
+    .control-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+      font-weight: 760;
+    }
+
+    .control-value {
+      font-variant-numeric: tabular-nums;
+      color: #71542e;
+      background: rgba(255, 246, 228, 0.92);
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-size: 0.82rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+
+    input[type="range"]:focus,
+    select:focus,
+    button:focus-visible,
+    .scenario-card:focus-visible,
+    .energy-line:focus {
+      outline: none;
+      box-shadow: var(--focus);
+    }
+
+    select {
+      width: 100%;
+      border: 1px solid rgba(64, 72, 68, 0.16);
+      background: rgba(255, 255, 255, 0.86);
+      color: var(--ink);
+      padding: 12px 13px;
+      border-radius: 14px;
+      font: inherit;
+      font-weight: 680;
+    }
+
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .scenario-card {
+      text-align: left;
+      padding: 13px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.66);
+      border: 1px solid rgba(69, 70, 60, 0.12);
+      transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+    }
+
+    .scenario-card:hover {
+      transform: translateY(-1px);
+      background: rgba(255,255,255,0.9);
+    }
+
+    .scenario-card[aria-pressed="true"] {
+      border-color: rgba(184, 121, 45, 0.4);
+      background: rgba(255, 248, 235, 0.94);
+      box-shadow: 0 12px 24px rgba(100, 72, 33, 0.1);
+    }
+
+    .scenario-card strong {
+      display: block;
+      font-size: 0.93rem;
+      margin-bottom: 4px;
+    }
+
+    .scenario-card span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .timeline,
+    .segmented {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .timeline button,
+    .segmented button {
+      flex: 1 1 auto;
+      padding: 10px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.66);
+      border: 1px solid rgba(69, 70, 60, 0.12);
+      color: var(--muted);
+      font-weight: 750;
+      font-size: 0.84rem;
+    }
+
+    .timeline button[aria-pressed="true"],
+    .segmented button[aria-pressed="true"] {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .summary-card {
+      padding: 16px;
+      grid-column: 1 / -1;
+    }
+
+    .summary-card h3,
+    .method-card h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+
+    .summary-card p,
+    .method-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.72;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .metric-card {
+      padding: 13px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.68);
+      border: 1px solid rgba(67, 71, 65, 0.1);
+    }
+
+    .metric-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-bottom: 4px;
+    }
+
+    .metric-card strong {
+      display: block;
+      font-size: 1.08rem;
+    }
+
+    .method-card {
+      margin-top: 20px;
+      padding: 18px;
+    }
+
+    .formula {
+      margin: 12px 0 0;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(34, 48, 58, 0.06);
+      color: #38424b;
+      overflow-x: auto;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      font-size: 0.86rem;
+      line-height: 1.6;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .footer-note {
+      color: var(--muted);
+      margin: 18px 0 0;
+      font-size: 0.9rem;
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    @media (max-width: 980px) {
+      body {
+        padding: 18px;
+      }
+
+      .hero,
+      .module-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .module-header {
+        flex-direction: column;
+      }
+
+      .status-badges {
+        justify-content: flex-start;
+        min-width: 0;
+      }
+
+      .chart-panel {
+        min-height: 520px;
+      }
+
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      body {
+        padding: 12px;
+      }
+
+      .topbar {
+        flex-direction: column;
+      }
+
+      .language-switcher {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .language-switcher button {
+        flex: 1;
+        padding: 9px 8px;
+      }
+
+      .hero h1 {
+        font-size: clamp(2rem, 12vw, 3rem);
+      }
+
+      .module-header,
+      .module-grid {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
+      .chart-panel {
+        padding: 10px;
+        min-height: 490px;
+      }
+
+      .chart-wrap {
+        min-height: 360px;
+      }
+
+      svg {
+        min-height: 360px;
+      }
+
+      .scenario-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .module-title-block p {
+        font-size: 0.95rem;
+      }
+
+      .model-note {
+        border-radius: 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+
+      .marker-ring {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="module-shell" id="energy-crossover-curve">
+    <div class="topbar">
+      <div class="portfolio-eyebrow" data-i18n="eyebrow">Commercial Vehicle Product Planning Portfolio</div>
+      <nav class="language-switcher" aria-label="Language switcher">
+        <button type="button" data-lang="zh" aria-pressed="true">中文</button>
+        <button type="button" data-lang="en" aria-pressed="false">English</button>
+        <button type="button" data-lang="ja" aria-pressed="false">日本語</button>
+      </nav>
+    </div>
+
+    <section class="hero" aria-labelledby="pageTitle">
+      <div>
+        <h1 id="pageTitle" data-i18n="title">能源成本交會曲線</h1>
+        <p data-i18n="intro">以合成成本指數呈現柴油、電動車、油電混合與氫燃料電池在不同車隊情境下的累積成本走勢，協助產品企劃、財務與售後團隊討論 TCO、基礎設施成熟度與人工覆核條件。</p>
+      </div>
+      <aside class="purpose-panel" aria-labelledby="purposeTitle">
+        <h2 id="purposeTitle" data-i18n="purposeTitle">Business Purpose</h2>
+        <ul class="purpose-list">
+          <li data-i18n="purpose1">TCO decision-making beyond acquisition price.</li>
+          <li data-i18n="purpose2">Fleet transition planning across routes, payloads, infrastructure, and downtime.</li>
+          <li data-i18n="purpose3">Evidence governance with visible assumptions and review triggers.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="module-card" aria-labelledby="moduleTitle">
+      <header class="module-header">
+        <div class="module-title-block">
+          <h2 id="moduleTitle" data-i18n="moduleTitle">Energy Crossover Curve</h2>
+          <p data-i18n="moduleLead">Interactive synthetic TCO model for commercial vehicle energy pathway comparison.</p>
+        </div>
+        <div class="status-badges" aria-live="polite">
+          <span class="badge" id="evidenceBadge">假設值 / Assumption</span>
+          <span class="badge" id="stateBadge">示意模型 / Illustrative Model</span>
+        </div>
+      </header>
+
+      <div class="module-grid">
+        <section class="chart-panel" aria-labelledby="chartTitle">
+          <div class="chart-toolbar">
+            <strong id="chartTitle">累積成本指數 / Cumulative Cost Index</strong>
+            <span class="model-note">示意模型，非官方市場數據 / Illustrative model, not official market data</span>
+          </div>
+
+          <div class="chart-wrap" id="chartWrap">
+            <div class="tooltip" id="tooltip" role="tooltip"></div>
+            <svg id="costChart" viewBox="0 0 720 430" role="img" aria-labelledby="svgTitle svgDesc">
+              <title id="svgTitle">柴油、電動車、油電混合與氫燃料電池的累積成本交會曲線 / Cumulative cost crossover curve for Diesel, BEV, Hybrid, and FCEV</title>
+              <desc id="svgDesc">This SVG uses synthetic normalized cost index values only. The chart updates when annual mileage, energy price sensitivity, infrastructure readiness, scenario, timeline, or evidence mode changes.</desc>
+
+              <g id="gridLayer"></g>
+              <g id="axisLayer"></g>
+
+              <g class="vehicle-icon" transform="translate(505 38)" aria-hidden="true">
+                <rect x="0" y="20" width="126" height="42" rx="11"></rect>
+                <path d="M20 20 L36 3 H74 L90 20 Z"></path>
+                <circle cx="34" cy="66" r="8" fill="rgba(54,64,68,.15)"></circle>
+                <circle cx="98" cy="66" r="8" fill="rgba(54,64,68,.15)"></circle>
+                <text x="0" y="88" class="vehicle-label" font-size="11" font-weight="700">商用車規劃 / CV Planning</text>
+              </g>
+
+              <g id="lineLayer" aria-label="Energy pathway curve layer"></g>
+              <g id="markerLayer" aria-label="Crossover and review marker layer"></g>
+
+              <g class="legend" id="legendLayer" transform="translate(62 24)">
+                <rect class="legend-pill" x="0" y="0" width="386" height="38" rx="18"></rect>
+                <circle class="legend-dot diesel" cx="18" cy="19" r="5"></circle>
+                <text x="30" y="23" font-size="12" font-weight="720">柴油 / Diesel</text>
+                <circle class="legend-dot bev" cx="128" cy="19" r="5"></circle>
+                <text x="140" y="23" font-size="12" font-weight="720">電動車 / BEV</text>
+                <circle class="legend-dot hybrid" cx="238" cy="19" r="5"></circle>
+                <text x="250" y="23" font-size="12" font-weight="720">油電 / Hybrid</text>
+                <circle class="legend-dot fcev" cx="330" cy="19" r="5"></circle>
+                <text x="342" y="23" font-size="12" font-weight="720">氫能 / FCEV</text>
+              </g>
+
+              <text class="axis-label" x="360" y="414" text-anchor="middle">規劃年期 / Planning Horizon</text>
+              <text class="axis-label" x="-218" y="22" transform="rotate(-90)" text-anchor="middle">累積成本指數 / Cumulative Cost Index</text>
+            </svg>
+          </div>
+
+          <p class="sr-only" id="fallbackText">
+            Accessible fallback: this module compares Diesel, BEV, Hybrid, and FCEV using synthetic cumulative cost index values across an eight-year planning horizon. Controls update the chart and the written summary.
+          </p>
+        </section>
+
+        <aside class="control-panel" aria-label="Scenario controls">
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="mileageSlider">年行駛里程 / Annual Mileage</label>
+              <span class="control-value" id="mileageValue">45k km</span>
+            </div>
+            <input id="mileageSlider" type="range" min="20" max="120" value="45" step="5" aria-describedby="mileageHelp" />
+            <small id="mileageHelp">Higher mileage increases operating cost differences.</small>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="energySlider">能源價格敏感度 / Energy Price Sensitivity</label>
+              <span class="control-value" id="energyValue">50%</span>
+            </div>
+            <input id="energySlider" type="range" min="0" max="100" value="50" step="5" aria-describedby="energyHelp" />
+            <small id="energyHelp">Higher sensitivity increases volatility for energy-dependent pathways.</small>
+          </div>
+
+          <div class="control-group">
+            <label for="infraSelect" class="control-label-row">基礎設施成熟度 / Infrastructure Readiness</label>
+            <select id="infraSelect" aria-label="Infrastructure readiness selector">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <span>情境卡 / Scenario Cards</span>
+            </div>
+            <div class="scenario-grid" role="group" aria-label="Scenario cards">
+              <button type="button" class="scenario-card" data-scenario="urban" aria-pressed="true">
+                <strong>Urban Delivery</strong>
+                <span>BEV suitability, lower route volatility.</span>
+              </button>
+              <button type="button" class="scenario-card" data-scenario="intercity" aria-pressed="false">
+                <strong>Intercity Shuttle</strong>
+                <span>Balanced BEV and Hybrid profile.</span>
+              </button>
+              <button type="button" class="scenario-card" data-scenario="construction" aria-pressed="false">
+                <strong>Construction Support</strong>
+                <span>Payload and downtime risk sensitive.</span>
+              </button>
+              <button type="button" class="scenario-card" data-scenario="longhaul" aria-pressed="false">
+                <strong>Long-Haul Logistics</strong>
+                <span>High mileage, stronger review logic.</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <span>年期節點 / Timeline State</span>
+            </div>
+            <div class="timeline" role="group" aria-label="Timeline buttons">
+              <button type="button" data-year="1" aria-pressed="false">Year 1</button>
+              <button type="button" data-year="3" aria-pressed="false">Year 3</button>
+              <button type="button" data-year="5" aria-pressed="true">Year 5</button>
+              <button type="button" data-year="8" aria-pressed="false">Year 8</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <span>證據模式 / Evidence Mode</span>
+            </div>
+            <div class="segmented" role="group" aria-label="Evidence mode toggle">
+              <button type="button" data-mode="cost" aria-pressed="true">成本模型 / Cost</button>
+              <button type="button" data-mode="risk" aria-pressed="false">風險模型 / Risk</button>
+              <button type="button" data-mode="review" aria-pressed="false">覆核模式 / Review</button>
+            </div>
+          </div>
+        </aside>
+
+        <section class="summary-card" aria-live="polite" aria-labelledby="summaryTitle">
+          <h3 id="summaryTitle" data-i18n="summaryTitle">Scenario Summary</h3>
+          <p id="scenarioSummary">高里程提高營運成本差異，使電動車路徑較早接近成本交會。Higher mileage increases operating-cost differences and may move the BEV crossover earlier.</p>
+          <div class="summary-grid">
+            <div class="metric-card">
+              <span>成本交會點 / Cost Crossover</span>
+              <strong id="crossoverMetric">BEV ↔ Diesel: Year 6.2</strong>
+            </div>
+            <div class="metric-card">
+              <span>覆核狀態 / Review Status</span>
+              <strong id="reviewMetric">Scenario Sensitive</strong>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="method-card" aria-labelledby="methodTitle">
+      <h3 id="methodTitle" data-i18n="methodTitle">Synthetic Calculation Logic</h3>
+      <p data-i18n="methodLead">This static module uses normalized illustrative values only. It is suitable for GitHub Pages deployment because all CSS and JavaScript are embedded in one HTML file.</p>
+      <pre class="formula">cumulativeCost =
+  acquisitionIndex
+  + annualOperatingSlope × year
+  + maintenanceSlope × year
+  + carbonPenalty × year
+  + downtimePenalty × year
+  + infrastructurePenalty</pre>
+    </section>
+
+    <p class="footer-note" data-i18n="footerNote">No real logos, real customer data, official UI imitation, or unverified current market numbers are used.</p>
+  </main>
+
+  <script>
+    (function () {
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const svg = document.getElementById("costChart");
+      const gridLayer = document.getElementById("gridLayer");
+      const axisLayer = document.getElementById("axisLayer");
+      const lineLayer = document.getElementById("lineLayer");
+      const markerLayer = document.getElementById("markerLayer");
+      const tooltip = document.getElementById("tooltip");
+      const chartWrap = document.getElementById("chartWrap");
+
+      const mileageSlider = document.getElementById("mileageSlider");
+      const energySlider = document.getElementById("energySlider");
+      const infraSelect = document.getElementById("infraSelect");
+      const mileageValue = document.getElementById("mileageValue");
+      const energyValue = document.getElementById("energyValue");
+      const evidenceBadge = document.getElementById("evidenceBadge");
+      const stateBadge = document.getElementById("stateBadge");
+      const summary = document.getElementById("scenarioSummary");
+      const crossoverMetric = document.getElementById("crossoverMetric");
+      const reviewMetric = document.getElementById("reviewMetric");
+
+      const chart = {
+        left: 62,
+        right: 670,
+        top: 72,
+        bottom: 372,
+        minY: 90,
+        maxY: 260,
+        years: [1, 2, 3, 4, 5, 6, 7, 8]
+      };
+
+      const state = {
+        mileage: 45,
+        energy: 50,
+        infra: "medium",
+        scenario: "urban",
+        year: 5,
+        mode: "cost",
+        lang: "zh"
+      };
+
+      const langText = {
+        zh: {
+          eyebrow: "Commercial Vehicle Product Planning Portfolio",
+          title: "能源成本交會曲線",
+          intro: "以合成成本指數呈現柴油、電動車、油電混合與氫燃料電池在不同車隊情境下的累積成本走勢，協助產品企劃、財務與售後團隊討論 TCO、基礎設施成熟度與人工覆核條件。",
+          purposeTitle: "Business Purpose",
+          purpose1: "以總持有成本視角補足單一購置價格比較。",
+          purpose2: "依路線、載重、基礎設施與停駛風險評估車隊轉型節奏。",
+          purpose3: "將假設值、情境敏感與人工覆核條件清楚呈現。",
+          moduleTitle: "Energy Crossover Curve",
+          moduleLead: "Interactive synthetic TCO model for commercial vehicle energy pathway comparison.",
+          summaryTitle: "Scenario Summary",
+          methodTitle: "Synthetic Calculation Logic",
+          methodLead: "本靜態模組只使用標準化示意數值。所有 CSS 與 JavaScript 已嵌入單一 HTML，可直接部署至 GitHub Pages。",
+          footerNote: "本模組未使用真實商標、客戶資料、官方介面仿製或未驗證市場數字。"
+        },
+        en: {
+          eyebrow: "Commercial Vehicle Product Planning Portfolio",
+          title: "Energy Crossover Curve",
+          intro: "A synthetic cumulative cost index module comparing Diesel, BEV, Hybrid, and FCEV pathways under fleet usage, infrastructure readiness, energy sensitivity, carbon exposure, and downtime-risk assumptions.",
+          purposeTitle: "Business Purpose",
+          purpose1: "Support TCO decisions beyond acquisition price.",
+          purpose2: "Plan fleet transition across routes, payloads, infrastructure, and downtime risk.",
+          purpose3: "Surface assumptions, scenario sensitivity, and human-review triggers.",
+          moduleTitle: "Energy Crossover Curve",
+          moduleLead: "Interactive synthetic TCO model for commercial vehicle energy pathway comparison.",
+          summaryTitle: "Scenario Summary",
+          methodTitle: "Synthetic Calculation Logic",
+          methodLead: "This static module uses normalized illustrative values only. All CSS and JavaScript are embedded in one HTML file for GitHub Pages deployment.",
+          footerNote: "No real logos, real customer data, official UI imitation, or unverified market numbers are used."
+        },
+        ja: {
+          eyebrow: "商用車商品企画ポートフォリオ",
+          title: "エネルギー別コスト交差カーブ",
+          intro: "ディーゼル、BEV、ハイブリッド、FCEVを合成コスト指数で比較し、走行距離、インフラ成熟度、エネルギー価格感応度、炭素コスト、稼働停止リスクを検討するための静的ウェブモジュールです。",
+          purposeTitle: "Business Purpose",
+          purpose1: "購入価格だけに依存しないTCO判断を支援します。",
+          purpose2: "ルート、積載、インフラ、停止リスクを踏まえた車隊移行計画を支援します。",
+          purpose3: "仮定、シナリオ感応度、人による確認条件を見える化します。",
+          moduleTitle: "Energy Crossover Curve",
+          moduleLead: "商用車エネルギー経路を比較するための合成TCOインタラクティブモデル。",
+          summaryTitle: "Scenario Summary",
+          methodTitle: "Synthetic Calculation Logic",
+          methodLead: "この静的モジュールは標準化された説明用数値のみを使用します。CSSとJavaScriptは単一HTMLに埋め込まれており、GitHub Pagesに配置できます。",
+          footerNote: "実在ロゴ、顧客データ、公式UI模倣、未検証の市場数値は使用していません。"
+        }
+      };
+
+      const scenarios = {
+        urban: {
+          name: "Urban Delivery",
+          zh: "都會配送 / Urban Delivery",
+          mileageBoost: 0.92,
+          bevSuitability: 1.18,
+          hybridSuitability: 1.02,
+          fcevSuitability: 0.88,
+          downtime: 0.74,
+          carbon: 0.92,
+          summary: "都會配送路線較穩定，若充電條件成熟，BEV 的營運成本曲線可能較早接近柴油路徑。Urban delivery is route-stable; with stronger charging readiness, BEV may approach Diesel earlier."
+        },
+        intercity: {
+          name: "Intercity Shuttle",
+          zh: "城際接駁 / Intercity Shuttle",
+          mileageBoost: 1.02,
+          bevSuitability: 1.03,
+          hybridSuitability: 1.1,
+          fcevSuitability: 0.96,
+          downtime: 0.92,
+          carbon: 1.0,
+          summary: "城際接駁需要平衡里程、補能與維修週期，Hybrid 與 BEV 的交會位置會隨能源敏感度移動。Intercity shuttle balances mileage, refueling, and service cycles."
+        },
+        construction: {
+          name: "Construction Support",
+          zh: "工程支援 / Construction Support",
+          mileageBoost: 0.86,
+          bevSuitability: 0.82,
+          hybridSuitability: 1.18,
+          fcevSuitability: 0.9,
+          downtime: 1.32,
+          carbon: 0.96,
+          summary: "工程支援對載重、場域彈性與停駛風險較敏感，Hybrid 在中期可能維持較穩健的位置。Construction support is sensitive to payload, site flexibility, and downtime risk."
+        },
+        longhaul: {
+          name: "Long-Haul Logistics",
+          zh: "長途物流 / Long-Haul Logistics",
+          mileageBoost: 1.35,
+          bevSuitability: 0.78,
+          hybridSuitability: 0.96,
+          fcevSuitability: 1.08,
+          downtime: 1.18,
+          carbon: 1.24,
+          summary: "長途物流放大能源價格、補能基礎設施與停駛假設，FCEV 與 Diesel 皆需較強覆核。Long-haul logistics magnifies energy, infrastructure, and downtime assumptions."
+        }
+      };
+
+      const pathways = {
+        diesel: {
+          label: "柴油 / Diesel",
+          className: "diesel",
+          acquisition: 100,
+          op: 15.3,
+          maintenance: 5.6,
+          carbon: 5.2,
+          downtime: 3.2,
+          infraPenalty: { low: 0, medium: 0, high: 0 },
+          tooltip: "柴油成本初期較低，但能源與碳成本會拉高長期斜率 / Diesel starts lower, while energy and carbon exposure raise the long-term slope."
+        },
+        bev: {
+          label: "電動車 / BEV",
+          className: "bev",
+          acquisition: 122,
+          op: 8.2,
+          maintenance: 3.4,
+          carbon: 1.8,
+          downtime: 3.4,
+          infraPenalty: { low: 22, medium: 9, high: 1 },
+          tooltip: "BEV 在高里程且充電成熟時可能提前交會 / BEV may cross earlier under high mileage and mature charging readiness."
+        },
+        hybrid: {
+          label: "油電混合 / Hybrid",
+          className: "hybrid",
+          acquisition: 108,
+          op: 11.4,
+          maintenance: 4.8,
+          carbon: 3.4,
+          downtime: 2.9,
+          infraPenalty: { low: 1, medium: 0, high: 0 },
+          tooltip: "Hybrid 在基礎設施未完全成熟時提供較穩定的過渡路徑 / Hybrid can provide a steadier transition path."
+        },
+        fcev: {
+          label: "氫燃料電池 / FCEV",
+          className: "fcev",
+          acquisition: 138,
+          op: 9.8,
+          maintenance: 4.6,
+          carbon: 1.4,
+          downtime: 4.2,
+          infraPenalty: { low: 34, medium: 15, high: 4 },
+          tooltip: "FCEV 對氫能基礎設施成熟度高度敏感 / FCEV is highly sensitive to hydrogen infrastructure readiness."
+        }
+      };
+
+      function xScale(year) {
+        return chart.left + ((year - 1) / 7) * (chart.right - chart.left);
+      }
+
+      function yScale(value) {
+        const clamped = Math.max(chart.minY, Math.min(chart.maxY, value));
+        return chart.bottom - ((clamped - chart.minY) / (chart.maxY - chart.minY)) * (chart.bottom - chart.top);
+      }
+
+      function drawStaticLayers() {
+        gridLayer.innerHTML = "";
+        axisLayer.innerHTML = "";
+        for (let i = 0; i <= 5; i++) {
+          const y = chart.top + i * ((chart.bottom - chart.top) / 5);
+          const val = Math.round(chart.maxY - i * ((chart.maxY - chart.minY) / 5));
+          gridLayer.insertAdjacentHTML("beforeend", `<line class="grid-line" x1="${chart.left}" y1="${y}" x2="${chart.right}" y2="${y}"></line>`);
+          axisLayer.insertAdjacentHTML("beforeend", `<text class="tick-label" x="${chart.left - 12}" y="${y + 4}" text-anchor="end">${val}</text>`);
+        }
+        for (let year = 1; year <= 8; year++) {
+          const x = xScale(year);
+          gridLayer.insertAdjacentHTML("beforeend", `<line class="grid-line" x1="${x}" y1="${chart.top}" x2="${x}" y2="${chart.bottom}"></line>`);
+          axisLayer.insertAdjacentHTML("beforeend", `<text class="tick-label" x="${x}" y="${chart.bottom + 20}" text-anchor="middle">Y${year}</text>`);
+        }
+        axisLayer.insertAdjacentHTML("beforeend", `<line class="axis-line" x1="${chart.left}" y1="${chart.bottom}" x2="${chart.right}" y2="${chart.bottom}"></line>`);
+        axisLayer.insertAdjacentHTML("beforeend", `<line class="axis-line" x1="${chart.left}" y1="${chart.top}" x2="${chart.left}" y2="${chart.bottom}"></line>`);
+      }
+
+      function syntheticCosts() {
+        const s = scenarios[state.scenario];
+        const mileageFactor = (state.mileage / 45) * s.mileageBoost;
+        const energyFactor = 0.78 + state.energy / 100 * 0.62;
+        const carbonMultiplier = s.carbon * (state.mode === "risk" || state.mode === "review" ? 1.14 : 1);
+        const downtimeMultiplier = s.downtime * (state.mode === "risk" || state.mode === "review" ? 1.18 : 1);
+        const infraRank = { low: 0, medium: 1, high: 2 }[state.infra];
+
+        const values = {};
+        Object.entries(pathways).forEach(([key, p]) => {
+          let suitability = 1;
+          if (key === "bev") suitability = 2 - s.bevSuitability;
+          if (key === "hybrid") suitability = 2 - s.hybridSuitability;
+          if (key === "fcev") suitability = 2 - s.fcevSuitability;
+          if (key === "diesel") suitability = state.mode === "review" ? 1.08 : 1;
+
+          const infraPenalty = p.infraPenalty[state.infra] || 0;
+          values[key] = chart.years.map(year => {
+            const earlyInfra = infraPenalty * Math.max(0.15, (9 - year) / 8);
+            const operating = p.op * mileageFactor * energyFactor * year * suitability;
+            const maintenance = p.maintenance * mileageFactor * year * suitability;
+            const carbon = p.carbon * carbonMultiplier * year * (state.energy > 70 ? 1.08 : 1);
+            const downtime = p.downtime * downtimeMultiplier * year * (infraRank === 0 && (key === "bev" || key === "fcev") ? 1.2 : 1);
+            const uncertainty = state.mode === "review" ? year * (key === "fcev" ? 1.8 : key === "bev" ? 1.1 : 0.65) : 0;
+            return +(p.acquisition + operating + maintenance + carbon + downtime + earlyInfra + uncertainty).toFixed(1);
+          });
+        });
+        return values;
+      }
+
+      function linePath(points) {
+        return points.map((point, index) => {
+          const x = xScale(chart.years[index]);
+          const y = yScale(point);
+          return `${index === 0 ? "M" : "L"} ${x.toFixed(2)} ${y.toFixed(2)}`;
+        }).join(" ");
+      }
+
+      function getPointAtYear(values, key, year) {
+        const index = Math.max(0, Math.min(7, year - 1));
+        return {
+          x: xScale(year),
+          y: yScale(values[key][index]),
+          value: values[key][index]
+        };
+      }
+
+      function findCrossover(values, a, b) {
+        const av = values[a];
+        const bv = values[b];
+        for (let i = 1; i < av.length; i++) {
+          const prev = av[i - 1] - bv[i - 1];
+          const next = av[i] - bv[i];
+          if ((prev <= 0 && next >= 0) || (prev >= 0 && next <= 0)) {
+            const ratio = Math.abs(prev) / (Math.abs(prev) + Math.abs(next) || 1);
+            const year = chart.years[i - 1] + ratio;
+            const value = av[i - 1] + (av[i] - av[i - 1]) * ratio;
+            return { year: +year.toFixed(1), value: +value.toFixed(1), x: xScale(year), y: yScale(value) };
+          }
+        }
+        return null;
+      }
+
+      function updateBadges(values) {
+        const warning = state.energy >= 80 || state.infra === "low" || scenarios[state.scenario].downtime > 1.15 || scenarios[state.scenario].carbon > 1.15;
+        const review = state.mode === "review" ||
+          (state.infra === "low" && (state.scenario === "longhaul" || state.scenario === "construction")) ||
+          (state.infra === "low" && state.energy >= 70) ||
+          (state.scenario === "longhaul" && state.mileage >= 90);
+
+        evidenceBadge.className = "badge";
+        stateBadge.className = "badge";
+
+        if (review) {
+          evidenceBadge.textContent = "需覆核 / Review Needed";
+          stateBadge.textContent = "需人工覆核 / Human Review Required";
+          evidenceBadge.classList.add("review");
+          stateBadge.classList.add("review");
+          reviewMetric.textContent = "Human Review Required";
+        } else if (warning) {
+          evidenceBadge.textContent = "假設值 / Assumption";
+          stateBadge.textContent = "情境敏感 / Scenario Sensitive";
+          stateBadge.classList.add("warning");
+          reviewMetric.textContent = "Scenario Sensitive";
+        } else {
+          evidenceBadge.textContent = "已驗證 / Verified";
+          stateBadge.textContent = "示意模型 / Illustrative Model";
+          reviewMetric.textContent = "Stable Synthetic Scenario";
+        }
+        return { warning, review };
+      }
+
+      function setTooltip(text, event) {
+        tooltip.textContent = text;
+        const wrapRect = chartWrap.getBoundingClientRect();
+        const x = Math.min(Math.max(12, event.clientX - wrapRect.left + 14), wrapRect.width - 330);
+        const y = Math.min(Math.max(12, event.clientY - wrapRect.top + 14), wrapRect.height - 88);
+        tooltip.style.left = `${Math.max(12, x)}px`;
+        tooltip.style.top = `${Math.max(12, y)}px`;
+        tooltip.classList.add("visible");
+      }
+
+      function hideTooltip() {
+        tooltip.classList.remove("visible");
+      }
+
+      function updateSummary(values, flags) {
+        const s = scenarios[state.scenario];
+        const bevDiesel = findCrossover(values, "bev", "diesel");
+        const hybridDiesel = findCrossover(values, "hybrid", "diesel");
+        let metric = "No stable crossover";
+        if (bevDiesel) metric = `BEV ↔ Diesel: Year ${bevDiesel.year}`;
+        else if (hybridDiesel) metric = `Hybrid ↔ Diesel: Year ${hybridDiesel.year}`;
+        crossoverMetric.textContent = metric;
+
+        const selectedCosts = Object.entries(values).map(([key, arr]) => ({
+          key,
+          label: pathways[key].label,
+          value: arr[state.year - 1]
+        })).sort((a, b) => a.value - b.value);
+        const leader = selectedCosts[0];
+
+        if (flags.review) {
+          summary.textContent = "此情境涉及基礎設施、能源價格或營運風險假設，建議由產品企劃、財務與售後團隊共同覆核。This scenario involves infrastructure, energy price, or operational-risk assumptions and should be reviewed by product planning, finance, and aftersales teams.";
+        } else if (flags.warning) {
+          summary.textContent = `${s.summary} 目前 Year ${state.year} 的最低合成成本路徑為 ${leader.label}，但情境對假設較敏感。At Year ${state.year}, the lowest synthetic pathway is ${leader.label}, with scenario-sensitive assumptions.`;
+        } else {
+          summary.textContent = `${s.summary} 目前 Year ${state.year} 的最低合成成本路徑為 ${leader.label}。At Year ${state.year}, the lowest synthetic pathway is ${leader.label}.`;
+        }
+      }
+
+      function drawLines(values) {
+        lineLayer.innerHTML = "";
+        Object.entries(pathways).forEach(([key, p]) => {
+          const path = linePath(values[key]);
+          lineLayer.insertAdjacentHTML("beforeend", `<path class="line-glow ${p.className}" d="${path}"></path>`);
+          lineLayer.insertAdjacentHTML("beforeend", `<path class="energy-line ${p.className}" data-key="${key}" tabindex="0" role="graphics-symbol" aria-label="${p.label}" d="${path}"></path>`);
+        });
+
+        lineLayer.querySelectorAll(".energy-line").forEach(path => {
+          const key = path.dataset.key;
+          path.addEventListener("pointermove", event => setTooltip(pathways[key].tooltip, event));
+          path.addEventListener("pointerenter", () => highlightPath(key));
+          path.addEventListener("pointerleave", () => { clearHighlight(); hideTooltip(); });
+          path.addEventListener("focus", event => {
+            highlightPath(key);
+            tooltip.textContent = pathways[key].tooltip;
+            tooltip.style.left = "18px";
+            tooltip.style.top = "18px";
+            tooltip.classList.add("visible");
+          });
+          path.addEventListener("blur", () => { clearHighlight(); hideTooltip(); });
+          if (!reduceMotion) {
+            const length = path.getTotalLength();
+            path.style.strokeDasharray = length;
+            path.style.strokeDashoffset = length;
+            requestAnimationFrame(() => {
+              path.style.transition = "stroke-dashoffset 900ms ease, stroke-width 240ms ease, opacity 240ms ease";
+              path.style.strokeDashoffset = 0;
+            });
+          }
+        });
+      }
+
+      function highlightPath(key) {
+        lineLayer.querySelectorAll(".energy-line").forEach(path => {
+          path.classList.toggle("highlighted", path.dataset.key === key);
+          path.classList.toggle("dimmed", path.dataset.key !== key);
+        });
+      }
+
+      function clearHighlight() {
+        lineLayer.querySelectorAll(".energy-line").forEach(path => {
+          path.classList.remove("highlighted", "dimmed");
+        });
+      }
+
+      function drawMarkers(values, flags) {
+        markerLayer.innerHTML = "";
+        const crossover = findCrossover(values, "bev", "diesel") || findCrossover(values, "hybrid", "diesel") || findCrossover(values, "fcev", "diesel");
+        if (crossover) {
+          markerLayer.insertAdjacentHTML("beforeend", `
+            <g class="marker-group ${flags.review ? "review" : flags.warning ? "warning" : "normal"}" transform="translate(${crossover.x} ${crossover.y})">
+              <circle class="marker-ring" r="10"></circle>
+              <circle class="marker-dot" r="6"></circle>
+              <text class="marker-label" x="10" y="-12">成本交會點 / Cost Crossover</text>
+              <text class="marker-label" x="10" y="3">Year ${crossover.year}</text>
+            </g>
+          `);
+        }
+
+        if (flags.review) {
+          const fcevPoint = getPointAtYear(values, "fcev", state.year);
+          markerLayer.insertAdjacentHTML("beforeend", `
+            <g class="marker-group review" transform="translate(${fcevPoint.x} ${fcevPoint.y})">
+              <circle class="marker-ring" r="10"></circle>
+              <circle class="marker-dot" r="6"></circle>
+              <text class="marker-label" x="10" y="-8">需人工覆核 / Human Review Required</text>
+            </g>
+          `);
+        } else if (flags.warning) {
+          const dieselPoint = getPointAtYear(values, "diesel", state.year);
+          markerLayer.insertAdjacentHTML("beforeend", `
+            <g class="marker-group warning" transform="translate(${dieselPoint.x} ${dieselPoint.y})">
+              <circle class="marker-ring" r="10"></circle>
+              <circle class="marker-dot" r="6"></circle>
+              <text class="marker-label" x="10" y="-8">情境敏感 / Scenario Sensitive</text>
+            </g>
+          `);
+        }
+
+        const selectedX = xScale(state.year);
+        markerLayer.insertAdjacentHTML("beforeend", `
+          <line x1="${selectedX}" y1="${chart.top}" x2="${selectedX}" y2="${chart.bottom}" stroke="rgba(34,48,58,.18)" stroke-width="2" stroke-dasharray="6 7"></line>
+          <text class="marker-label" x="${selectedX + 6}" y="${chart.top + 16}">回收年期 / Payback Window · Year ${state.year}</text>
+        `);
+      }
+
+      function updateControlsUI() {
+        mileageValue.textContent = `${state.mileage}k km`;
+        energyValue.textContent = `${state.energy}%`;
+
+        document.querySelectorAll(".scenario-card").forEach(btn => {
+          btn.setAttribute("aria-pressed", String(btn.dataset.scenario === state.scenario));
+        });
+        document.querySelectorAll(".timeline button").forEach(btn => {
+          btn.setAttribute("aria-pressed", String(Number(btn.dataset.year) === state.year));
+        });
+        document.querySelectorAll(".segmented button").forEach(btn => {
+          btn.setAttribute("aria-pressed", String(btn.dataset.mode === state.mode));
+        });
+      }
+
+      function render() {
+        updateControlsUI();
+        const values = syntheticCosts();
+        drawLines(values);
+        const flags = updateBadges(values);
+        drawMarkers(values, flags);
+        updateSummary(values, flags);
+      }
+
+      function setupEvents() {
+        mileageSlider.addEventListener("input", e => {
+          state.mileage = Number(e.target.value);
+          render();
+        });
+        energySlider.addEventListener("input", e => {
+          state.energy = Number(e.target.value);
+          render();
+        });
+        infraSelect.addEventListener("change", e => {
+          state.infra = e.target.value;
+          render();
+        });
+        document.querySelectorAll(".scenario-card").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.scenario = btn.dataset.scenario;
+            render();
+          });
+          btn.addEventListener("focus", event => setTooltip(`${scenarios[btn.dataset.scenario].zh}: ${scenarios[btn.dataset.scenario].summary}`, {
+            clientX: chartWrap.getBoundingClientRect().left + 24,
+            clientY: chartWrap.getBoundingClientRect().top + 24
+          }));
+          btn.addEventListener("blur", hideTooltip);
+        });
+        document.querySelectorAll(".timeline button").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.year = Number(btn.dataset.year);
+            render();
+          });
+        });
+        document.querySelectorAll(".segmented button").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.mode = btn.dataset.mode;
+            render();
+          });
+        });
+
+        document.querySelectorAll(".language-switcher button").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.lang = btn.dataset.lang;
+            document.documentElement.lang = state.lang === "zh" ? "zh-Hant" : state.lang;
+            document.querySelectorAll(".language-switcher button").forEach(b => {
+              b.setAttribute("aria-pressed", String(b === btn));
+            });
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+              const key = el.dataset.i18n;
+              if (langText[state.lang][key]) el.textContent = langText[state.lang][key];
+            });
+          });
+        });
+      }
+
+      drawStaticLayers();
+      setupEvents();
+      render();
+    })();
+  </script>
+</body>
+</html>

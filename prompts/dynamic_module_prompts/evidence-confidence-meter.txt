@@ -1,0 +1,14 @@
+English dynamic module prompt/specification for evidence-confidence-meter
+
+Create a professional interactive web animation for animated evidence mix confidence and risk penalty meter. The visual should fit a bright, warm, trustworthy commercial vehicle product-planning portfolio. Use SVG or Canvas with accessible fallback text. The module must display bilingual Chinese and English labels only inside the animated visual, with surrounding HTML supporting Chinese, English, and Japanese.
+
+Required structure:
+- moduleId: evidence-confidence-meter
+- business purpose: explain how the animation supports TCO, fleet planning, evidence governance, or energy transition.
+- interaction: sliders, scenario cards, buttons, or timeline states.
+- animation states: idle, hover/focus, input change, warning, human review required.
+- visual style: enterprise SaaS, consulting deck, realistic commercial vehicle planning, warm color system, no real logos.
+- accessibility: reduced-motion fallback, text summary, keyboard support.
+- QA: test at 390px, 768px, and 1440px.
+
+Forbidden: real Toyota/HINO/Hotai logos, real customer data, official UI imitation, unverified current market numbers, cluttered neon HUD style.

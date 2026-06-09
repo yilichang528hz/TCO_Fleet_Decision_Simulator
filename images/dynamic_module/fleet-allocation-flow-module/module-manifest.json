@@ -1,0 +1,29 @@
+{
+  "moduleId": "fleet-allocation-flow",
+  "title": "Fleet Allocation Flow｜車隊配置流",
+  "type": "static-html-css-js",
+  "deployment": "GitHub Pages",
+  "entry": "index.html",
+  "assets": ["style.css", "app.js"],
+  "constraints": {
+    "backend": false,
+    "database": false,
+    "apiKey": false,
+    "nodeDependency": false,
+    "realBrandLogos": false,
+    "realCustomerData": false
+  },
+  "features": [
+    "SVG planning flow",
+    "scenario cards",
+    "sliders",
+    "energy transition buttons",
+    "backup ratio gauge",
+    "warning state",
+    "human review state",
+    "accessible summary",
+    "reduced motion fallback",
+    "Chinese English Japanese surrounding UI",
+    "bilingual Chinese English SVG labels"
+  ]
+}

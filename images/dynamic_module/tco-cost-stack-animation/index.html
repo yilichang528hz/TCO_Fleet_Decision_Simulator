@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TCO Cost Stack Animation｜總持有成本堆疊動畫</title>
+  <meta name="description" content="A static GitHub Pages ready interactive TCO cost stack animation module for commercial vehicle product planning portfolio use." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page-shell" id="top">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="eyebrow">Commercial Vehicle Planning Module</p>
+        <h1 id="page-title" data-i18n="title">總持有成本互動分析</h1>
+        <p class="lead" data-i18n="lead">調整里程、能源價格、服務準備度與風險假設，觀察五年累計成本曲線。</p>
+      </div>
+      <div class="language-switcher" aria-label="Language selector">
+        <button type="button" class="lang-btn is-active" data-lang="zh" aria-pressed="true">中文</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" class="lang-btn" data-lang="ja" aria-pressed="false">日本語</button>
+      </div>
+    </section>
+
+    <section class="module-card" id="tco-cost-stack-animation" aria-labelledby="module-title" data-module-id="tco-cost-stack-animation">
+      <div class="module-header">
+        <div>
+          <p class="module-kicker">moduleId: <strong>tco-cost-stack-animation</strong></p>
+          <h2 id="module-title">TCO Cost Stack Animation<br /><span>總持有成本堆疊動畫</span></h2>
+        </div>
+        <div class="module-status" id="stateBadge" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="status-text">Stable Scenario / 穩定情境</span>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <section class="visual-panel" aria-labelledby="chart-title">
+          <div class="visual-toolbar">
+            <div>
+              <h3 id="chart-title">Five Year TCO Stack / 五年總成本堆疊</h3>
+              <p>Index based demo data / 指數化示範資料</p>
+            </div>
+            <div class="delta-pill" id="deltaPill" aria-live="polite">TCO Change / 總成本變化 0.0%</div>
+          </div>
+
+          <div class="svg-wrap">
+            <svg id="tcoSvg" viewBox="0 0 920 570" role="img" aria-labelledby="svgTitle svgDesc" tabindex="0">
+              <title id="svgTitle">Animated TCO cost stack with five year cumulative cost line</title>
+              <desc id="svgDesc">The chart compares yearly stacked cost drivers and a cumulative five year TCO line using normalized demonstration values.</desc>
+              <defs>
+                <linearGradient id="cardGlow" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0" stop-color="#fffaf0" />
+                  <stop offset="1" stop-color="#f2f8f3" />
+                </linearGradient>
+                <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#725c3a" flood-opacity="0.13" />
+                </filter>
+              </defs>
+              <rect class="plot-bg" x="20" y="20" width="880" height="530" rx="26" fill="url(#cardGlow)" />
+              <g id="gridLayer" aria-hidden="true"></g>
+              <g id="barLayer"></g>
+              <g id="lineLayer"></g>
+              <g id="labelLayer"></g>
+              <g id="legendLayer"></g>
+            </svg>
+            <div class="chart-tooltip" id="chartTooltip" role="tooltip" hidden></div>
+          </div>
+
+          <div class="chart-footer">
+            <div class="confidence-card" aria-live="polite">
+              <span>Evidence Confidence / 證據信心</span>
+              <strong id="confidenceLabel">High / 高</strong>
+              <div class="confidence-track" aria-hidden="true"><span id="confidenceBar"></span></div>
+            </div>
+            <div class="sample-note">Sample assumptions for portfolio demonstration only / 作品集示範用假設值</div>
+          </div>
+        </section>
+
+        <aside class="control-panel" aria-labelledby="controls-title">
+          <div class="panel-section">
+            <h3 id="controls-title" data-i18n="controlsTitle">情境設定</h3>
+            <p class="section-hint" data-i18n="controlsHint">選擇車隊任務型態，或微調下方假設。</p>
+            <div class="scenario-grid" id="scenarioGrid" role="list" aria-label="Scenario cards"></div>
+          </div>
+
+          <div class="panel-section slider-stack" id="sliderStack" aria-label="TCO assumptions"></div>
+
+          <div class="panel-section insight-box" aria-labelledby="insight-title">
+            <h3 id="insight-title" data-i18n="insightTitle">決策摘要</h3>
+            <dl class="metric-list">
+              <div>
+                <dt>Base Index / 基準指數</dt>
+                <dd id="baseIndex">100</dd>
+              </div>
+              <div>
+                <dt>Five Year TCO Index / 五年成本指數</dt>
+                <dd id="tcoIndex">100</dd>
+              </div>
+              <div>
+                <dt>Main Driver / 主要因子</dt>
+                <dd id="mainDriver">Energy / 能源</dd>
+              </div>
+              <div>
+                <dt>Review Level / 覆核層級</dt>
+                <dd id="reviewLevel">Normal / 一般</dd>
+              </div>
+            </dl>
+          </div>
+        </aside>
+      </div>
+
+      <section class="text-summary" aria-labelledby="summary-title">
+        <h3 id="summary-title" data-i18n="summaryTitle">無障礙文字摘要</h3>
+        <p id="accessibleSummary" aria-live="polite">目前情境顯示五年總持有成本的主要成本因子、假設變化，以及是否建議人工覆核。</p>
+      </section>
+    </section>
+
+    <section class="implementation-notes" aria-labelledby="notes-title">
+      <h2 id="notes-title" data-i18n="notesTitle">部署與使用說明</h2>
+      <div class="note-grid">
+        <article>
+          <h3 data-i18n="noteOneTitle">靜態部署</h3>
+          <p data-i18n="noteOneText">本模組不需要後端、資料庫、API key 或 Node.js，可直接放入 GitHub Pages。</p>
+        </article>
+        <article>
+          <h3 data-i18n="noteTwoTitle">資料治理</h3>
+          <p data-i18n="noteTwoText">所有數值均為指數化示範資料，用於作品集情境推演，不代表任何官方市場預測。</p>
+        </article>
+        <article>
+          <h3 data-i18n="noteThreeTitle">操作體驗</h3>
+          <p data-i18n="noteThreeText">支援滑桿、情境卡、鍵盤操作、警示狀態、人工覆核狀態與減少動態模式。</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

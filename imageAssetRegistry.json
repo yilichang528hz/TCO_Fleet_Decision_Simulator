@@ -1,0 +1,123 @@
+{
+  "imageAssetRegistry": [
+    {
+      "fileName": "hero-tco-fleet.jpg",
+      "path": "./images/hero-tco-fleet.jpg",
+      "altZh": "首頁商用車 TCO 與車隊決策主視覺",
+      "altEn": "Commercial vehicle TCO and fleet decision hero visual",
+      "altJa": "商用車 TCO と車隊意思決定のメインビジュアル",
+      "promptPath": "./prompts/image_prompts/hero-tco-fleet.txt",
+      "phaseName": "PHASE_11_STATIC_IMAGE_PROMPTS_AND_ASSET_REGISTRY",
+      "moduleId": "home",
+      "conversionStatus": "jpg_target_or_placeholder_pending_generation",
+      "usedInFiles": [
+        "index.html",
+        "data.js"
+      ]
+    },
+    {
+      "fileName": "tco-dashboard-lab.jpg",
+      "path": "./images/tco-dashboard-lab.jpg",
+      "altZh": "TCO 試算與成本圖表插圖",
+      "altEn": "TCO dashboard and cost visualization",
+      "altJa": "TCO ダッシュボードとコスト可視化",
+      "promptPath": "./prompts/image_prompts/tco-dashboard-lab.txt",
+      "phaseName": "PHASE_11_STATIC_IMAGE_PROMPTS_AND_ASSET_REGISTRY",
+      "moduleId": "tco-dashboard",
+      "conversionStatus": "jpg_target_or_placeholder_pending_generation",
+      "usedInFiles": [
+        "index.html",
+        "data.js"
+      ]
+    },
+    {
+      "fileName": "fleet-mix-simulator.jpg",
+      "path": "./images/fleet-mix-simulator.jpg",
+      "altZh": "車隊配置與備援比例插圖",
+      "altEn": "Fleet mix and backup ratio visualization",
+      "altJa": "車隊構成と予備車比率のビジュアル",
+      "promptPath": "./prompts/image_prompts/fleet-mix-simulator.txt",
+      "phaseName": "PHASE_11_STATIC_IMAGE_PROMPTS_AND_ASSET_REGISTRY",
+      "moduleId": "fleet-mix",
+      "conversionStatus": "jpg_target_or_placeholder_pending_generation",
+      "usedInFiles": [
+        "index.html",
+        "data.js"
+      ]
+    },
+    {
+      "fileName": "energy-transition-lab.jpg",
+      "path": "./images/energy-transition-lab.jpg",
+      "altZh": "多能源商用車轉型比較插圖",
+      "altEn": "Multi-energy commercial vehicle transition visual",
+      "altJa": "複数エネルギー商用車転換の比較ビジュアル",
+      "promptPath": "./prompts/image_prompts/energy-transition-lab.txt",
+      "phaseName": "PHASE_11_STATIC_IMAGE_PROMPTS_AND_ASSET_REGISTRY",
+      "moduleId": "energy-transition",
+      "conversionStatus": "jpg_target_or_placeholder_pending_generation",
+      "usedInFiles": [
+        "index.html",
+        "data.js"
+      ]
+    },
+    {
+      "fileName": "evidence-mix-simulator.jpg",
+      "path": "./images/evidence-mix-simulator.jpg",
+      "altZh": "資料來源可信度與風險治理插圖",
+      "altEn": "Source confidence and evidence governance visual",
+      "altJa": "資料信頼度とガバナンスのビジュアル",
+      "promptPath": "./prompts/image_prompts/evidence-mix-simulator.txt",
+      "phaseName": "PHASE_11_STATIC_IMAGE_PROMPTS_AND_ASSET_REGISTRY",
+      "moduleId": "evidence-mix",
+      "conversionStatus": "jpg_target_or_placeholder_pending_generation",
+      "usedInFiles": [
+        "index.html",
+        "data.js"
+      ]
+    },
+    {
+      "fileName": "route-risk-service-map.jpg",
+      "path": "./images/route-risk-service-map.jpg",
+      "altZh": "抽象路線風險與保修支援插圖",
+      "altEn": "Abstract route risk and service readiness visual",
+      "altJa": "抽象ルートリスクとサービス準備度ビジュアル",
+      "promptPath": "./prompts/image_prompts/route-risk-service-map.txt",
+      "phaseName": "PHASE_11_STATIC_IMAGE_PROMPTS_AND_ASSET_REGISTRY",
+      "moduleId": "route-risk",
+      "conversionStatus": "jpg_target_or_placeholder_pending_generation",
+      "usedInFiles": [
+        "index.html",
+        "data.js"
+      ]
+    },
+    {
+      "fileName": "dealer-education-studio.jpg",
+      "path": "./images/dealer-education-studio.jpg",
+      "altZh": "經銷商教育與 TCO 溝通插圖",
+      "altEn": "Dealer education and TCO communication visual",
+      "altJa": "販売店教育と TCO コミュニケーションのビジュアル",
+      "promptPath": "./prompts/image_prompts/dealer-education-studio.txt",
+      "phaseName": "PHASE_11_STATIC_IMAGE_PROMPTS_AND_ASSET_REGISTRY",
+      "moduleId": "dealer-education",
+      "conversionStatus": "jpg_target_or_placeholder_pending_generation",
+      "usedInFiles": [
+        "index.html",
+        "data.js"
+      ]
+    },
+    {
+      "fileName": "glossary-terminology-map.jpg",
+      "path": "./images/glossary-terminology-map.jpg",
+      "altZh": "商用車專有名詞與縮寫知識圖插圖",
+      "altEn": "Commercial vehicle acronym and terminology map",
+      "altJa": "商用車用語と略語のナレッジマップ",
+      "promptPath": "./prompts/image_prompts/glossary-terminology-map.txt",
+      "phaseName": "PHASE_11_STATIC_IMAGE_PROMPTS_AND_ASSET_REGISTRY",
+      "moduleId": "glossary",
+      "conversionStatus": "jpg_target_or_placeholder_pending_generation",
+      "usedInFiles": [
+        "glossary-enhancement.js"
+      ]
+    }
+  ]
+}

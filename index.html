@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="商用車 TCO 與車隊決策模擬器作品集原型。">
+    <title>商用車 TCO 與車隊決策模擬器</title>
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body data-theme="theme-a">
+    <a class="skip-link" href="#main" data-i18n="skipLink">跳到主要內容</a>
+
+    <header class="site-header" data-site-header>
+      <div class="header-inner">
+        <a class="brand" href="#home" aria-label="商用車 TCO 與車隊決策模擬器">
+          <span class="brand-mark" aria-hidden="true">TCO</span>
+          <span>
+            <strong data-i18n="siteTitle">商用車 TCO 與車隊決策模擬器</strong>
+            <small data-i18n="headerCopyright">著作權所有 © 2026 張義豊(Yi-Li, Chang) 保留所有權利。</small>
+          </span>
+        </a>
+
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">
+          <span data-i18n="menu">選單</span>
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Primary navigation" data-site-nav>
+          <a href="#overview" data-i18n="navOverview">總覽</a>
+          <a href="#dynamic-modules" data-i18n="navDynamic">動態模組</a>
+          <a href="#tco-dashboard" data-i18n="navTco">TCO 模擬</a>
+          <a href="#ice-ev-lab" data-i18n="navIceEv">ICE to EV</a>
+          <a href="#fleet-mix" data-i18n="navFleet">車隊配置</a>
+          <a href="#evidence-mix" data-i18n="navEvidence">證據治理</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero section-band" id="home">
+        <div class="section-inner hero-grid">
+          <div class="hero-copy">
+            <p class="status-line" data-i18n="heroStatus">原型模擬／示範資料集／需人工覆核</p>
+            <h1 data-i18n="heroTitle">商用車 TCO 與車隊決策模擬器</h1>
+            <p class="hero-lede" data-i18n="heroSubtitle">以示範資料集呈現商用車總體持有成本、車隊配置、能源轉型與服務風險的互動式作品集原型。</p>
+            <div class="hero-actions" aria-label="Hero actions">
+              <a class="button primary" href="#tco-dashboard" data-i18n="heroCtaPrimary">開始 TCO 模擬</a>
+              <a class="button secondary" href="#dynamic-modules" data-i18n="heroCtaSecondary">查看動態模組</a>
+            </div>
+            <dl class="hero-facts" aria-label="Prototype scope">
+              <div>
+                <dt data-i18n="heroFactOneValue">5 年</dt>
+                <dd data-i18n="heroFactOneLabel">TCO 觀察期</dd>
+              </div>
+              <div>
+                <dt data-i18n="heroFactTwoValue">4</dt>
+                <dd data-i18n="heroFactTwoLabel">能源情境</dd>
+              </div>
+              <div>
+                <dt data-i18n="heroFactThreeValue">100%</dt>
+                <dd data-i18n="heroFactThreeLabel">示範資料標示</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="hero-media" data-image-slot="home" aria-label="Commercial vehicle planning dashboard preview">
+            <img src="./images/hero-tco-fleet.jpg" data-fallback="./images/placeholder.svg" alt="Generic commercial vehicle planning dashboard preview">
+            <div class="media-overlay">
+              <span data-i18n="mediaOverlayOne">Cost stack</span>
+              <span data-i18n="mediaOverlayTwo">Fleet mix</span>
+              <span data-i18n="mediaOverlayThree">Human review</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-band" id="overview">
+        <div class="section-inner">
+          <div class="section-heading">
+            <p class="status-line" data-i18n="overviewStatus">Portfolio module overview</p>
+            <h2 data-i18n="overviewTitle">從購置價格延伸到營運決策</h2>
+            <p data-i18n="overviewIntro">第一輪 MVP 聚焦於能直接展示的互動流程：TCO 試算、車隊配置、Evidence Mix 與資料治理標示。</p>
+          </div>
+          <figure class="section-image-slot" data-image-slot="overview">
+            <img src="./images/strategic-overview.jpg" data-fallback="./images/placeholder.svg" alt="Strategic overview visualization for commercial vehicle planning">
+          </figure>
+          <div class="overview-grid" data-overview-grid></div>
+        </div>
+      </section>
+
+      <section class="section-band dynamic-modules-band" id="dynamic-modules">
+        <div class="section-inner">
+          <div class="section-heading">
+            <p class="status-line" data-i18n="dynamicStatus">Embedded Dynamic Module Lab</p>
+            <h2 data-i18n="dynamicTitle">互動式決策模組掛載區</h2>
+            <p data-i18n="dynamicIntro">將 images/dynamic_module 內已生成的互動模組集中掛載於總覽之後、TCO 與能源決策實驗之前，讓訪客先理解可操作的決策工具，再進入各主題章節。</p>
+          </div>
+          <div class="dynamic-placement-note" data-i18n="dynamicPlacementNote">掛載策略：以 iframe 隔離各模組既有 CSS 與 JavaScript，維持 GitHub Pages 靜態部署穩定性，並避免主頁互動元件互相覆蓋。</div>
+          <div class="dynamic-module-grid" aria-label="Embedded dynamic decision modules">
+            <article class="dynamic-module-card">
+              <div class="dynamic-module-copy">
+                <p class="status-line">TCO / Cost Stack</p>
+                <h3 data-i18n="dynamicTcoTitle">TCO Cost Stack Animation</h3>
+                <p data-i18n="dynamicTcoBody">最適合承接首頁與總覽之後，作為進入 TCO Dashboard 前的成本堆疊導覽。</p>
+                <a class="button secondary" href="./images/dynamic_module/tco-cost-stack-animation/index.html" target="_blank" rel="noopener" data-i18n="dynamicOpenModule">開啟獨立模組</a>
+              </div>
+              <iframe class="dynamic-module-frame" src="./images/dynamic_module/tco-cost-stack-animation/index.html" title="TCO Cost Stack Animation dynamic module" loading="lazy"></iframe>
+            </article>
+
+            <article class="dynamic-module-card">
+              <div class="dynamic-module-copy">
+                <p class="status-line">Energy / Crossover</p>
+                <h3 data-i18n="dynamicEnergyTitle">Energy Crossover Curve</h3>
+                <p data-i18n="dynamicEnergyBody">最適合銜接 Energy Transition Lab 與 ICE to EV Decision Lab，用於比較柴油、BEV、Hybrid、FCEV 的成本交叉訊號。</p>
+                <a class="button secondary" href="./images/dynamic_module/energy-crossover-curve_module/index.html" target="_blank" rel="noopener" data-i18n="dynamicOpenModule">開啟獨立模組</a>
+              </div>
+              <iframe class="dynamic-module-frame" src="./images/dynamic_module/energy-crossover-curve_module/index.html" title="Energy Crossover Curve dynamic module" loading="lazy"></iframe>
+            </article>
+
+            <article class="dynamic-module-card">
+              <div class="dynamic-module-copy">
+                <p class="status-line">Fleet / Allocation</p>
+                <h3 data-i18n="dynamicFleetTitle">Fleet Allocation Flow</h3>
+                <p data-i18n="dynamicFleetBody">最適合放在 Fleet Mix Simulator 之前，將客戶需求、車隊組成、備援比例與服務負荷形成視覺化流程。</p>
+                <a class="button secondary" href="./images/dynamic_module/fleet-allocation-flow-module/index.html" target="_blank" rel="noopener" data-i18n="dynamicOpenModule">開啟獨立模組</a>
+              </div>
+              <iframe class="dynamic-module-frame" src="./images/dynamic_module/fleet-allocation-flow-module/index.html" title="Fleet Allocation Flow dynamic module" loading="lazy"></iframe>
+            </article>
+
+            <article class="dynamic-module-card">
+              <div class="dynamic-module-copy">
+                <p class="status-line">Evidence / Governance</p>
+                <h3 data-i18n="dynamicEvidenceTitle">Evidence Confidence Meter</h3>
+                <p data-i18n="dynamicEvidenceBody">最適合對應 Evidence Mix Simulator，用於說明資料來源品質、風險扣分與人工審查優先度。</p>
+                <a class="button secondary" href="./images/dynamic_module/evidence-confidence-meter/index.html" target="_blank" rel="noopener" data-i18n="dynamicOpenModule">開啟獨立模組</a>
+              </div>
+              <iframe class="dynamic-module-frame" src="./images/dynamic_module/evidence-confidence-meter/index.html" title="Evidence Confidence Meter dynamic module" loading="lazy"></iframe>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-band dashboard-band" id="tco-dashboard">
+        <div class="section-inner">
+          <div class="section-heading">
+            <p class="status-line" data-i18n="tcoStatus">Demo Dataset / Prototype Simulation</p>
+            <h2 data-i18n="tcoTitle">TCO Dashboard</h2>
+            <p data-i18n="tcoIntro">調整車隊數量、年行駛里程、能源價格、保修成本、停工天數與備援比例，觀察五年示範成本與風險提示。</p>
+          </div>
+          <figure class="section-image-slot" data-image-slot="tcoDashboard">
+            <img src="./images/tco-dashboard-lab.jpg" data-fallback="./images/placeholder.svg" alt="TCO dashboard visual for fleet cost planning">
+          </figure>
+
+          <div class="dashboard-grid">
+            <form class="control-panel" data-tco-form>
+              <div class="form-row">
+                <label for="scenario" data-i18n="scenarioLabel">車型情境</label>
+                <select id="scenario" name="scenario"></select>
+              </div>
+              <div class="form-row">
+                <label for="vehicleCount" data-i18n="fleetCountLabel">車隊台數</label>
+                <input id="vehicleCount" name="vehicleCount" type="range" min="1" max="80" step="1">
+                <output for="vehicleCount" data-output="vehicleCount"></output>
+              </div>
+              <div class="form-row">
+                <label for="annualMileage" data-i18n="annualMileageLabel">年行駛里程</label>
+                <input id="annualMileage" name="annualMileage" type="range" min="8000" max="120000" step="1000">
+                <output for="annualMileage" data-output="annualMileage"></output>
+              </div>
+              <div class="form-row">
+                <label for="energyPrice" data-i18n="energyPriceLabel">能源價格</label>
+                <input id="energyPrice" name="energyPrice" type="range" min="5" max="70" step="1">
+                <output for="energyPrice" data-output="energyPrice"></output>
+              </div>
+              <div class="form-row">
+                <label for="maintenanceCost" data-i18n="maintenanceCostLabel">單車年保修成本</label>
+                <input id="maintenanceCost" name="maintenanceCost" type="range" min="12000" max="180000" step="2000">
+                <output for="maintenanceCost" data-output="maintenanceCost"></output>
+              </div>
+              <div class="form-row">
+                <label for="downtimeDays" data-i18n="downtimeDaysLabel">單車年停工天數</label>
+                <input id="downtimeDays" name="downtimeDays" type="range" min="0" max="30" step="1">
+                <output for="downtimeDays" data-output="downtimeDays"></output>
+              </div>
+              <div class="form-row">
+                <label for="backupRatio" data-i18n="backupRatioLabel">備援比例</label>
+                <input id="backupRatio" name="backupRatio" type="range" min="0" max="35" step="1">
+                <output for="backupRatio" data-output="backupRatio"></output>
+              </div>
+              <button class="button secondary full-width" type="button" data-reset-tco data-i18n="resetButton">重設示範值</button>
+            </form>
+
+            <div class="results-panel">
+              <div class="kpi-grid">
+                <article class="kpi-card">
+                  <span data-i18n="fiveYearTco">五年總成本</span>
+                  <strong data-kpi="fiveYearTco">--</strong>
+                  <small data-i18n="prototypeLabel">Prototype Simulation</small>
+                </article>
+                <article class="kpi-card">
+                  <span data-i18n="annualPerVehicle">單車年成本</span>
+                  <strong data-kpi="annualPerVehicle">--</strong>
+                  <small data-i18n="demoDatasetLabel">Demo Dataset</small>
+                </article>
+                <article class="kpi-card">
+                  <span data-i18n="downtimeRisk">停工風險</span>
+                  <strong data-kpi="downtimeRisk">--</strong>
+                  <small data-i18n="humanReviewLabel">Human Review Required</small>
+                </article>
+              </div>
+
+              <figure class="chart-card">
+                <figcaption data-i18n="costStackTitle">五年成本分解</figcaption>
+                <svg class="cost-chart" viewBox="0 0 640 290" role="img" aria-labelledby="cost-chart-title cost-chart-desc" data-cost-chart>
+                  <title id="cost-chart-title">Five-year demo cost stack chart</title>
+                  <desc id="cost-chart-desc">Prototype Simulation chart generated from demo input sliders.</desc>
+                </svg>
+              </figure>
+
+              <div class="insight-card">
+                <h3 data-i18n="planningHintTitle">規劃提示</h3>
+                <p data-insight></p>
+                <p class="small-note" data-i18n="calculationNotice">所有輸出為 Demo Dataset，正式採用前需以報價、里程、保修、殘值與客戶訪談資料校正。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-band" id="energy-transition">
+        <div class="section-inner">
+          <div class="section-heading">
+            <p class="status-line" data-i18n="energyStatus">Prototype Simulation</p>
+            <h2 data-i18n="energyTitle">Energy Transition Lab</h2>
+            <p data-i18n="energyIntro">比較柴油、油電、純電、氫燃料與混合車隊的示範成本結構、補能時間、保修支援與基礎設施需求。</p>
+          </div>
+          <figure class="section-image-slot" data-image-slot="energyTransition">
+            <img src="./images/energy-transition-lab.jpg" data-fallback="./images/placeholder.svg" alt="Energy transition comparison visual for generic commercial vehicles">
+          </figure>
+          <div class="energy-grid" data-energy-grid></div>
+        </div>
+      </section>
+
+      <section class="section-band dashboard-band" id="ice-ev-lab">
+        <div class="section-inner">
+          <div class="section-heading">
+            <p class="status-line" data-i18n="iceEvStatus">Fleet TCO Decision Lab / illustrative demo value</p>
+            <h2 data-i18n="iceEvTitle">Fleet TCO and ICE to EV Decision Lab</h2>
+            <p data-i18n="iceEvIntro">以 demo fleet dataset 比較 Diesel、EV 與 Hybrid transition 三種情境的五年累計成本、折舊、碳成本與殘值假設。</p>
+          </div>
+          <figure class="section-image-slot" data-image-slot="iceEvDecision">
+            <img src="./images/ice-ev-decision-lab.jpg" data-fallback="./images/placeholder.svg" alt="ICE to EV fleet decision lab visual with generic commercial vehicles">
+          </figure>
+
+          <div class="decision-lab" data-ice-ev-lab>
+            <div class="decision-scenarios" data-decision-scenarios></div>
+            <figure class="chart-card decision-chart-card">
+              <figcaption data-i18n="iceEvChartTitle">Five-year cumulative cost path</figcaption>
+              <svg class="decision-chart" viewBox="0 0 720 360" role="img" aria-labelledby="ice-ev-chart-title ice-ev-chart-desc" data-decision-chart>
+                <title id="ice-ev-chart-title">Fleet TCO and ICE to EV Decision Lab cumulative cost chart</title>
+                <desc id="ice-ev-chart-desc">SVG chart comparing Diesel, EV, and Hybrid transition using illustrative demo values only.</desc>
+              </svg>
+              <p class="small-note" data-i18n="iceEvChartNote">All plotted numbers are illustrative demo values and require human review before publication.</p>
+            </figure>
+            <div class="decision-matrix" data-decision-matrix></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-band" id="fleet-mix">
+        <div class="section-inner">
+          <div class="section-heading">
+            <p class="status-line" data-i18n="fleetStatus">Demo Dataset / Human Review Required</p>
+            <h2 data-i18n="fleetTitle">Fleet Mix Simulator</h2>
+            <p data-i18n="fleetIntro">調整主力車、備援車、高里程車與城配車比例，觀察 fleet resilience、coverage risk 與 service load。</p>
+          </div>
+          <figure class="section-image-slot" data-image-slot="fleetMix">
+            <img src="./images/fleet-mix-simulator.jpg" data-fallback="./images/placeholder.svg" alt="Fleet mix simulator visual with generic delivery and backup vehicles">
+          </figure>
+          <div class="sim-grid">
+            <form class="control-panel" data-fleet-form></form>
+            <div class="results-panel">
+              <div class="score-board">
+                <article>
+                  <span data-i18n="fleetResilience">Fleet resilience</span>
+                  <strong data-fleet-score="resilience">--</strong>
+                </article>
+                <article>
+                  <span data-i18n="coverageRisk">Coverage risk</span>
+                  <strong data-fleet-score="coverageRisk">--</strong>
+                </article>
+                <article>
+                  <span data-i18n="serviceLoad">Service load</span>
+                  <strong data-fleet-score="serviceLoad">--</strong>
+                </article>
+              </div>
+              <div class="fleet-bars" data-fleet-bars aria-label="Fleet mix distribution"></div>
+              <p class="small-note" data-i18n="fleetNotice">此結果只用於展示車隊規劃邏輯，正式建議需加入路線、載重、司機排班與維修資料。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-band" id="evidence-mix">
+        <div class="section-inner">
+          <div class="section-heading">
+            <p class="status-line" data-i18n="evidenceStatus">Source Needed Before Publication</p>
+            <h2 data-i18n="evidenceTitle">Evidence Mix Simulator</h2>
+            <p data-i18n="evidenceIntro">調整不同資料來源比例，觀察 source confidence、risk penalty、planning reliability 與 human review priority。</p>
+          </div>
+          <figure class="section-image-slot" data-image-slot="evidenceMix">
+            <img src="./images/evidence-mix-simulator.jpg" data-fallback="./images/placeholder.svg" alt="Evidence mix simulator visual for source confidence and human review">
+          </figure>
+          <div class="sim-grid">
+            <form class="control-panel" data-evidence-form></form>
+            <div class="results-panel">
+              <div class="score-board">
+                <article>
+                  <span data-i18n="sourceConfidence">Source confidence</span>
+                  <strong data-evidence-score="confidence">--</strong>
+                </article>
+                <article>
+                  <span data-i18n="riskPenalty">Risk penalty</span>
+                  <strong data-evidence-score="riskPenalty">--</strong>
+                </article>
+                <article>
+                  <span data-i18n="planningReliability">Planning reliability</span>
+                  <strong data-evidence-score="reliability">--</strong>
+                </article>
+              </div>
+              <div class="evidence-meter" data-evidence-meter aria-hidden="true"></div>
+              <p class="review-priority" data-evidence-priority></p>
+              <p class="small-note" data-i18n="evidenceNotice">低可信來源可作為探索訊號，但不能直接形成公開結論。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-band" id="route-risk">
+        <div class="section-inner route-grid">
+          <div>
+            <p class="status-line" data-i18n="routeStatus">Abstract route board / Prototype Simulation</p>
+            <h2 data-i18n="routeTitle">Route Risk & Service Readiness Map</h2>
+            <p data-i18n="routeIntro">以抽象路線板呈現 depot、urban congestion、service support、safe rest point 與 route risk score；不使用真實地址或真實地圖資料。</p>
+            <figure class="section-image-slot compact" data-image-slot="routeRisk">
+              <img src="./images/route-risk-service-map.jpg" data-fallback="./images/placeholder.svg" alt="Route risk and service readiness visual with abstract logistics nodes">
+            </figure>
+          </div>
+          <svg class="route-map" viewBox="0 0 640 360" role="img" aria-labelledby="route-title route-desc">
+            <title id="route-title">Abstract commercial vehicle route risk map</title>
+            <desc id="route-desc">A generic route board with depot, urban, highway, service and rest points.</desc>
+            <rect x="18" y="18" width="604" height="324" rx="16"></rect>
+            <path d="M82 278 C145 166 220 178 280 102 S420 78 520 205" class="route-line"></path>
+            <circle cx="82" cy="278" r="18" class="node depot"></circle>
+            <circle cx="242" cy="132" r="14" class="node risk"></circle>
+            <circle cx="382" cy="82" r="14" class="node service"></circle>
+            <circle cx="520" cy="205" r="18" class="node rest"></circle>
+            <text x="62" y="322" data-i18n="routeDepot">Depot</text>
+            <text x="206" y="166" data-i18n="routeUrban">Urban</text>
+            <text x="344" y="122" data-i18n="routeService">Service</text>
+            <text x="486" y="248" data-i18n="routeRest">Rest</text>
+          </svg>
+        </div>
+      </section>
+
+      <section class="section-band" id="dealer-education">
+        <div class="section-inner">
+          <div class="section-heading">
+            <p class="status-line" data-i18n="dealerStatus">User Supplied Draft / Human Review Required</p>
+            <h2 data-i18n="dealerTitle">Dealer Education Studio</h2>
+            <p data-i18n="dealerIntro">將 TCO、車隊配置與風險提示轉成經銷商可解釋、客戶可理解、主管可審查的教育素材。</p>
+          </div>
+          <figure class="section-image-slot" data-image-slot="dealerEducation">
+            <img src="./images/dealer-education-studio.jpg" data-fallback="./images/placeholder.svg" alt="Dealer education studio visual for commercial vehicle TCO communication">
+          </figure>
+          <div class="education-grid" data-education-grid></div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="floating-control-cluster" data-floating-controls data-lang="zh" data-theme-choice="theme-a" aria-label="Floating controls">
+      <div class="floating-row" aria-label="Language">
+        <button type="button" data-lang-choice="zh" aria-pressed="true">繁</button>
+        <button type="button" data-lang-choice="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang-choice="ja" aria-pressed="false">日</button>
+      </div>
+      <div class="floating-row" aria-label="Theme">
+        <button type="button" data-theme-choice="theme-a" aria-pressed="true">A</button>
+        <button type="button" data-theme-choice="theme-b" aria-pressed="false">B</button>
+        <button type="button" data-theme-choice="theme-c" aria-pressed="false">C</button>
+        <button type="button" data-theme-choice="theme-d" aria-pressed="false">D</button>
+      </div>
+      <button class="toc-toggle" type="button" data-floating-toc-toggle aria-expanded="false" data-state="collapsed" aria-controls="floating-toc" data-i18n="tocToggle">目錄</button>
+      <nav class="floating-toc" id="floating-toc" data-floating-toc data-state="collapsed" aria-label="Section table of contents">
+        <a href="#home" data-i18n="tocHome">首頁</a>
+        <a href="#dynamic-modules" data-i18n="tocDynamic">動態</a>
+        <a href="#tco-dashboard" data-i18n="tocTco">TCO</a>
+        <a href="#ice-ev-lab" data-i18n="tocIceEv">ICE to EV</a>
+        <a href="#fleet-mix" data-i18n="tocFleet">車隊</a>
+        <a href="#evidence-mix" data-i18n="tocEvidence">證據</a>
+      </nav>
+    </aside>
+
+    <footer class="site-footer">
+      <div class="section-inner footer-grid">
+        <div>
+          <strong data-i18n="footerTitle">商用車 TCO 與車隊決策模擬器</strong>
+          <p data-i18n="footerCopyright">著作權所有 © 2026 張義豊(Yi-Li, Chang) 保留所有權利。</p>
+        </div>
+        <p data-i18n="footerDisclaimer">本網站為商用車產品企劃作品集與 Prototype Simulation，不代表 Toyota、HINO、Hotai、經銷商或任何企業之官方系統或正式商業建議。</p>
+      </div>
+    </footer>
+
+    <script src="./data.js"></script>
+    <script src="./modules.js"></script>
+    <script src="./app.js"></script>
+    <script src="./glossary-data.js"></script>
+    <script src="./glossary-enhancement.js"></script>
+  </body>
+</html>
